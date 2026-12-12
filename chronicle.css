@@ -16,7 +16,7 @@ body{margin:0}
 .folio-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .folio-intro h1{font:500 clamp(62px,8.35vw,126px)/.93 var(--serif);margin:24px 0 30px;letter-spacing:-.04em}
 .folio-intro h1 i{font-weight:400;color:#f8dfaf}
-.folio-lead,:is(.chapter,.prologue) div>p:not(.folio-kicker),.joining>p:not(.folio-kicker),.book-band div>p:not(.folio-kicker){font:400 clamp(17px,1.35vw,20px)/1.7 Georgia,serif;text-align:left;max-width:51ch;margin:1.05em 0}
+.folio-lead,:is(.chapter,.prologue) div>p:not(.folio-kicker),.joining>p:not(.folio-kicker),.book-band div>p:not(.folio-kicker){font:400 clamp(17px,1.35vw,20px)/1.7 Georgia,serif;text-align:justify;max-width:51ch;margin:1.05em 0}
 .folio-lead{max-width:49ch}
 .folio-actions{gap:30px;margin-top:34px;flex-wrap:wrap}
 .folio-actions .folio-cta{background:var(--brass);color:#152f29;padding:15px 26px;gap:26px;font-weight:600;transition:background .22s}
@@ -78,3 +78,23 @@ body{margin:0}
 @media print{.folio,.book-band,.chronicle{display:none}}
 
 .prologue figure img{display:block;width:100%;outline:1px solid var(--rule);outline-offset:6px}
+
+.chronicle .reading{white-space:nowrap;hyphens:none;-webkit-hyphens:none}
+/* Набор прозы. Заголовки, кнопки и подписи к портретам сохраняют своё положение. */
+.folio-lead,.chronicle article p:not(.folio-kicker),.book-band p:not(.folio-kicker),
+#firstAnc :is(.fa-lead,.fa-ctx p:not(.fa-ctx-h),.fa-tr,.fa-cap),#page .story-lead,
+#page .faces-text,#page .fam p,.p-bio-t,.hov-b,.arch .pp,.privacy li {
+ text-align:justify;
+ text-align-last:start;
+ text-justify:inter-word;
+ text-wrap:wrap;
+ -webkit-hyphens:auto;
+ hyphens:auto;
+ hyphenate-limit-chars:7 3 3;
+ -webkit-hyphenate-limit-before:3;
+ -webkit-hyphenate-limit-after:3;
+ -webkit-hyphenate-limit-lines:2;
+}
+.chronicle article:not(.joining) figure{align-self:start;margin-top:8px}
+@media(min-width:761px){.chronicle article:not(.joining) figure{position:sticky;top:36px}}
+@media(max-width:760px){.folio-intro{padding-top:clamp(72px,18svh,200px)}}
