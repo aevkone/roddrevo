@@ -98,3 +98,41 @@ body{margin:0}
 .chronicle article:not(.joining) figure{align-self:start;margin-top:8px}
 @media(min-width:761px){.chronicle article:not(.joining) figure{position:sticky;top:36px}}
 @media(max-width:760px){.folio-intro{padding-top:clamp(72px,18svh,200px)}}
+
+/* Фотоальбом */
+.chronicle .print{width:100%;max-width:385px;justify-self:center}
+.chronicle .print>a,.album-print a{display:block;cursor:zoom-in}
+.chronicle .print img{width:auto;height:auto;max-width:100%;max-height:min(65svh,575px);aspect-ratio:auto;margin:auto}
+#hat .print{max-width:285px}
+.chronicle .print figcaption,.album-print figcaption,.folio-document,.street{font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted)}
+.chronicle .print a,.street a,.folio-document{color:var(--accent)}
+.folio-document{display:block;max-width:440px;text-decoration:none}
+.folio-document img{display:block;width:100%;margin-bottom:10px}
+.street{display:flex;align-items:center;gap:15px;margin-top:30px}
+.street img{width:39%;height:auto}
+.kin{display:flex;align-items:center;gap:18px;margin:26px 0;padding:0;border:0;background:none;color:var(--accent);font:500 24px/1.08 var(--serif);text-align:left;cursor:pointer}
+.kin:hover span{text-decoration:underline;text-underline-offset:4px}
+.kin img,.album-strip img{display:block;width:78px;aspect-ratio:.86;object-fit:contain;outline:1px solid #b0925c;outline-offset:3px;background:white;border-radius:50%}
+.kin[data-relative=VAS] img{aspect-ratio:.62;object-fit:cover;object-position:top;border-radius:2px}
+.kin small{display:block;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);margin-top:5px}
+.book-band .kin{color:var(--brass)}
+.book-band .kin small{color:var(--ivory)}
+.siblings,.album-strip{display:flex;align-items:start;justify-content:center;gap:clamp(22px,5vw,68px)}
+.siblings .kin{flex-direction:column;text-align:center;gap:15px;font-size:22px;margin:14px 0;max-width:44%}
+.siblings .kin img{width:92px}
+.album-print{margin:18px auto 24px;max-width:340px}
+.album-print a img{display:block;margin:auto;max-width:100%;max-height:360px;width:auto;height:auto}
+.album-print figcaption{margin-top:12px;text-align:center;font-size:13px}
+.album-strip{gap:12px;flex-wrap:wrap}
+.album-strip img{width:64px}
+.arch-p img,.st-p img{width:34px;height:39px;border-radius:50%;object-fit:contain;background:white;margin-right:8px;vertical-align:middle}
+@media(max-width:760px){
+ .chronicle .print img{max-height:min(51svh,420px)}
+ .chronicle .print{max-width:305px}
+ .chronicle .chapter{gap:20px}
+ .chronicle .print figcaption{font-size:13px}
+ .siblings .kin{font-size:20px}
+}
+.p-bio{grid-template-columns:minmax(0,1fr)}
+.p-bio .album-print{width:min(100%,340px);min-width:0}
+.panel-box{overflow-x:hidden}
