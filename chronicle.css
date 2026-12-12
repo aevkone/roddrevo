@@ -1,0 +1,80 @@
+/* Семейная хроника. Светлая бумага, хвоя, латунь. */
+:root{--paper:#f7f2e7;--card:#fdfaf2;--ink:#172f29;--muted:#4b5249;--rule:#d6c9b0;--accent:#883e2b;--gold:#805b26}
+body{margin:0}
+#page{padding-top:0}
+.folio,.book-band{--ivory:#fff7e6;--brass:#ebce94;background:#102f29;color:var(--ivory);width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box}
+.folio{isolation:isolate;position:relative;display:flex;flex-direction:column;min-height:clamp(670px,96svh,990px);padding:0 max(6vw,(100vw - 1300px)/2) 24px}
+.folio-view,.folio:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center 73%}
+.folio:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(8,29,25,.97),rgba(8,29,25,.79) 33%,rgba(8,29,25,.04) 84%),linear-gradient(0deg,#0d241fee,transparent 37%,#102d2822 70%,#102721cf)}
+.folio-nav,.folio-brand,.folio-actions,.folio-cta{display:flex;align-items:center}
+.folio-nav{gap:clamp(16px,3vw,54px);border-bottom:1px solid #fff4d85c;padding:23px 0}
+.folio a,.book-band a{color:inherit;text-decoration:none}
+.folio-nav a,.folio-actions,.folio-link,:is(.chapter,.prologue) figcaption,.folio-credit,.folio-kicker{font:500 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.folio-nav .folio-brand{gap:14px;margin-right:auto;font:600 19px/1.04 var(--sc);letter-spacing:.11em}
+.folio-brand svg,.folio-nav span,.folio .folio-kicker,.book-band .folio-kicker{color:var(--brass)}
+.folio-intro{margin:auto 0;padding:60px 0}
+.folio-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.folio-intro h1{font:500 clamp(62px,8.35vw,126px)/.93 var(--serif);margin:24px 0 30px;letter-spacing:-.04em}
+.folio-intro h1 i{font-weight:400;color:#f8dfaf}
+.folio-lead,:is(.chapter,.prologue) div>p:not(.folio-kicker),.joining>p:not(.folio-kicker),.book-band div>p:not(.folio-kicker){font:400 clamp(17px,1.35vw,20px)/1.7 Georgia,serif;text-align:left;max-width:51ch;margin:1.05em 0}
+.folio-lead{max-width:49ch}
+.folio-actions{gap:30px;margin-top:34px;flex-wrap:wrap}
+.folio-actions .folio-cta{background:var(--brass);color:#152f29;padding:15px 26px;gap:26px;font-weight:600;transition:background .22s}
+.folio-cta span{font-size:20px;line-height:1}
+.folio-actions .folio-cta:hover{background:#ffefd0}
+.folio .folio-credit{font-size:12px;align-self:flex-end;color:#f5ebd6}
+.folio-nav a:hover,.folio-credit:hover{text-decoration:underline;text-underline-offset:6px}
+.folio-link,.pair button{background:none;border:0;border-radius:0;padding:0;cursor:pointer;color:var(--accent)}
+.folio-link{display:inline-block;padding:10px 0 6px;border-bottom:1px solid currentColor;text-decoration:none}
+.folio-link:hover{border-bottom-color:transparent}
+.chronicle{max-width:1100px;width:92%;margin:auto}
+.chapter,.prologue,.joining{padding-block:clamp(55px,7vw,100px);border-bottom:1px solid var(--rule)}
+.chapter,.prologue{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.chapter:nth-child(odd) figure{order:2}
+.chapter figure,.prologue figure{margin:0}
+.chapter figure img{display:block;width:100%;aspect-ratio:1.24;object-fit:cover;outline:1px solid var(--rule);outline-offset:6px}
+:is(.chapter,.prologue) figcaption{font-size:12px;color:var(--muted);margin-top:20px}
+.chronicle h2,.book-band h2,.block-head h2,#faHead,#facesTitle{font:500 clamp(38px,4.6vw,64px)/1.04 var(--serif);letter-spacing:-.025em;color:inherit;margin:14px 0 22px}
+.joining{text-align:center;border:0}
+.joining>p:not(.folio-kicker){margin-inline:auto;max-width:59ch}
+.pair{display:flex;justify-content:center;gap:clamp(20px,7vw,90px);margin:40px 0}
+.pair button{font:500 clamp(21px,2.1vw,28px)/1.05 var(--serif);color:var(--accent)}
+.pair button:hover{text-decoration:underline;text-underline-offset:4px}
+.pair img{display:block;width:clamp(108px,25vw,166px);aspect-ratio: .86;object-fit:contain;background:#fff;border-radius:50%;outline:1px solid #b0925c;outline-offset:5px;margin:0 auto 20px;filter:sepia(.25)}
+.book-band{display:grid;grid-template-columns:min(25vw,290px) minmax(0,510px);align-items:center;justify-content:center;gap:9vw;padding:clamp(52px,6vw,100px) 6vw}
+.book-front img{display:block;width:100%;height:auto;outline:1px solid #dec08d80;box-shadow:-8px 8px #c3ae87,-10px 10px #09241e,-18px 22px 34px #061915b0;transform:rotate(-4deg)}
+#page .hero{margin:32px auto 0;width:100%;gap:16px}
+#page>main{gap:clamp(36px,5vw,70px)}
+#page .title-gold{animation:none;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+#faces .steps,.block:before,.block:after{display:none}
+#faces .inv-card,.block{box-shadow:none;border:1px solid var(--rule)}
+.block-head h2,#faHead,#facesTitle{font-size:clamp(32px,3.55vw,48px)}
+#faces .faces-text,#faces .faces-sub{max-width:62ch;margin-inline:auto}
+#fams .hero-shields{margin-bottom:20px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pair img{filter:sepia(.25) brightness(.88)}}
+@media(max-width:760px){
+ .folio{padding:0 6vw 20px;min-height:95svh}
+ .folio-nav{gap:5vw;padding:16px 0}
+ .folio-nav a{font-size:14px}
+ .folio-nav .folio-brand{font-size:14px;letter-spacing:.05em;gap:6px}
+ .folio-brand svg{width:26px;height:36px}
+ .folio-nav a[href="#archive"]{display:none}
+ .folio-view{object-position:58% 50%}
+ .folio:before{background:linear-gradient(180deg,#0c2521dc,#0c252155 24%,#0c252174 41%,#0c2521f5 68%,#0c2521),linear-gradient(90deg,#0c252180,transparent)}
+ .folio-intro{margin-top:auto;margin-bottom:0;padding:clamp(120px,24svh,240px) 0 32px}
+ .folio-intro h1{font-size:12.48vw;margin:16px 0 24px;line-height:1.01}
+ .folio-kicker{font-size:10px;letter-spacing:.14em}
+ .folio-actions{gap:19px;margin-top:23px}
+ .folio-actions .folio-cta{gap:12px;padding:14px 16px}
+ .folio-actions,.folio-actions .folio-link{font-size:14px}
+ .folio-lead{font-size:17px;line-height:1.55}
+ .folio .folio-credit{font-size:10px;align-self:flex-start;color:#cfccb9}
+ .chapter,.prologue,.book-band{grid-template-columns:100%;gap:34px}
+ .chapter:nth-child(odd) figure{order:0}
+ .book-front{width:48%;margin:auto}
+ .book-band{gap:50px}
+}
+@media(max-width:370px){.folio-nav{gap:12px}.folio-nav a,.folio-actions,.folio-actions .folio-link{font-size:13px}.folio-actions{gap:13px}.folio-actions .folio-cta{padding-inline:11px}}
+@media print{.folio,.book-band,.chronicle{display:none}}
+
+.prologue figure img{display:block;width:100%;outline:1px solid var(--rule);outline-offset:6px}
